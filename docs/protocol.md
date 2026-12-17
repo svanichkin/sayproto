@@ -100,7 +100,9 @@ its own fields in them.
 The connection now carries frames both ways until the call ends. At the
 start each side:
 
-1. sends its card (frame `0x12`), unless either side is in ghost mode;
+1. sends its card (frame `0x12`), unless either side is in ghost mode; from
+   protocol 25 only to a peer not in its contacts, which pull it by `CARD`
+   instead (`docs/asking.md` §5.1);
 2. sends the size it shows the other's video at (frame `0x05`);
 3. if it does not play the other's sound, says so (frame `0x13` with 0);
 4. starts pinging (frame `0x03`, every 2 s);
@@ -123,7 +125,7 @@ that is not part of these frames.
 | `0x0a` | file result | receiver → sender | file id (4), status (1: 0 saved, 1 failed, 2 declined, 3 stopped by the receiver), a message (UTF-8, may be empty) |
 | `0x0b` | bye | either | empty: the call is over |
 | `0x11` | video control | receiver → sender of video | a video control message (below) |
-| `0x12` | card | either, once | the side's own vCard (names, devices), at most 32 KiB. Only the first in a call is taken; none in ghost mode |
+| `0x12` | card | either, once | the side's own vCard (names, devices), at most 32 KiB. Only the first in a call is taken; none in ghost mode. Protocol 25: the card's JSON (`docs/asking.md` §5, at most 64 KiB), and only to a peer not in the sender's contacts (§5.1); to a Say of 24, vCard as before |
 | `0x13` | hearing | receiver → sender of voice | 1 byte: 1, it plays the sender's sound; 0, it does not, and no voice is sent until 1 |
 | `0x14` | service | either | a service message (protocol 21, `docs/services.md`) |
 | `0x15` | file accept | receiver → sender | file id (4): the file offered is taken, send it |

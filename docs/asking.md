@@ -140,7 +140,8 @@ A second exchange, the same way, asks a node's card (§5):
 language. An address may be anyone's, given to make us knock (a link, a
 message): knocking tells it our address (unavoidable: §12) and which
 program we run, nothing more. Our card goes only by the person's own act:
-in a call (frame `0x12`), or sent by hand.
+in a call (frame `0x12`, to whom is not in our contacts: §5.1), or sent by
+hand.
 
 #### 2.1. Work
 
@@ -371,6 +372,25 @@ one Say keeps; at most 64 KiB.
 Unknown keys are ignored. Who gets which card: §7. A card asked again
 comes only when its hash changed: pictures do not ride on every knock.
 
+#### 5.1. One way for each: pulled by contacts, pushed to the others
+
+A card goes one way to each, never twice:
+
+| The other | How our card goes | Why |
+| --- | --- | --- |
+| in our contacts | **pulled**: it asks `CARD` when our `IAM`'s hash is one it has no card for; no `0x12` in a call | it gets our new picture or device without a call, and only when it changed |
+| not in our contacts | **pushed**: frame `0x12` in a call, once, the JSON of §5 (protocol 25; vCard with a Say of 24) | it cannot pull it (§7: strangers get nothing); our call, or our answer, is our act of giving it |
+| anyone, ghost mode on either side | none | |
+
+```
+a call to a contact:  A → WHO → B → IAM {card: hash} → A;  hash new: A → CARD {} → B → CARD <json> → A.  No 0x12.
+a call to a stranger: A → HELLO … OK → B;  A → 0x12 <json> → B: B's book gets it as a card waiting to be confirmed.
+```
+
+Both sides decide alone, each by its own contacts: B in A's contacts and A
+not in B's, A sends no `0x12` (B pulls A's card) and B sends one (A cannot
+pull B's).
+
 ### 6. What Say does with the answer
 
 | By | Say |
@@ -390,7 +410,7 @@ thing in a request not written by the asker itself.
 
 | Asker | `IAM` | `CARD` |
 | --- | --- | --- |
-| an address in the node's contacts | everything: states, `card` hash | the full card |
+| an address in the node's contacts | everything: states, `card` hash | the full card; it is the only way it gets it (§5.1) |
 | a stranger with work | `name`, `proto`, `min`, `app`, the APIs without states | what the person lets strangers see (a setting; by default nothing) |
 | a stranger without work, or too little | `{"work":{"bits":n}}` | the same |
 | a stranger asking with work more than 3 times a minute (`WHO` and `CARD` together; asks without work are not counted: they get a line, the demand) | nothing: closed | nothing |
