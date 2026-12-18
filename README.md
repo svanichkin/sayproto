@@ -18,6 +18,7 @@ go get github.com/svanichkin/sayproto
 | --- | --- |
 | [docs/asking.md](docs/asking.md) | `WHO` (protocol 25): the exchange, request, answer, APIs and their states, the card, who gets what, older nodes, the relay as a node |
 | [docs/protocol.md](docs/protocol.md) | the call between two Says (protocol 24): layers, `HELLO`, frames |
+| [docs/wallet.md](docs/wallet.md) | the wallet (draft): stars, ours and others' wallets, selling through the stores, for USDT on TON and Solana, for Monero changed to USDT; spending by vouchers |
 
 The relay's own protocol (registering phones, waking them, signing pushes
 in two parts) is in the relay's `docs/protocol.md`.
