@@ -12,12 +12,12 @@ go get github.com/svanichkin/sayproto
 | --- | --- |
 | `who` | `WHO` / `IAM` / `CARD`: asking a node whether it is there, what program it runs and what it can do. `Node` answers by the asker's address (contacts get everything, strangers the program alone, for work); `Asker` asks, does the work when asked, and keeps it while it may be used again |
 | `card` | a node's card: JSON (kind, name in one language or several, picture, note, devices, a service's API), its hash as `IAM` gives it, its limits |
-| `work` | proof of work, Hashcash's stamp: `SHA-256(asker "|" subject "|" minute "|" nonce)` with enough zero bits; finding, checking, and remembering works spent. The relay's `which` and `wake` use it too |
+| `work` | proof of work, Hashcash's stamp: `SHA-256(asker "|" subject "|" minute "|" nonce)` with enough zero bits; finding, checking, and remembering works spent. The relay's `wake` uses it too |
 
 | Document | What it is |
 | --- | --- |
 | [docs/asking.md](docs/asking.md) | `WHO` (protocol 25): the exchange, request, answer, APIs and their states, the card, who gets what, older nodes, the relay as a node |
-| [docs/protocol.md](docs/protocol.md) | the call between two Says (protocol 24): layers, `HELLO`, frames |
+| [docs/protocol.md](docs/protocol.md) | the call between two Says (protocol 25): layers, `HELLO`, frames |
 | [docs/wallet.md](docs/wallet.md) | the wallet (draft): stars, ours and others' wallets, selling through the stores, for USDT on TON and Solana, for Monero changed to USDT; spending by vouchers |
 
 The relay's own protocol (registering phones, waking them, signing pushes

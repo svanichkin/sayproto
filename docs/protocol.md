@@ -1,7 +1,7 @@
 # Say's call protocol
 
 This is the protocol two Say nodes speak in a call between people, as
-protocol version 24 has it. It is what saycore's code does today
+protocol version 25 has it. It is what saycore's code does today
 (`network/tcp`, `network/udp`, `network/datagram`); services add to it
 (saycore's `docs/services.md`). A change to anything here that a peer of the
 previous version cannot handle is a new protocol version
@@ -48,16 +48,15 @@ one line. The one called reads it within 10 s.
 | First line | What it is | Answer |
 | --- | --- | --- |
 | `HELLO …` | a call (below) | the handshake |
-| `PING` | presence: does Say run here? | `PONG <app version> <protocol>\n`, then close. No call begins and the line is not taken |
-| `ACCOUNT …` | an account request to a service (protocol 22, `docs/services.md`) | a service: one line, then close; a person's Say: `INCOMPATIBLE` |
-| anything else | a peer before protocol versions | `INCOMPATIBLE …`, then close |
+| `ACCOUNT …` | an account request to a service (protocol 22, `docs/services.md`) | a service: one line, then close; a person's Say: none, closed |
+| anything else | not a call (`PING`, by which Say before protocol 25 asked whether Say runs here, too) | none, closed: nobody is told whether Say runs here |
 
 ## The handshake
 
 ### The caller's line
 
 ```
-HELLO Anna\tproto=24 min=24 app=3.0.5 codec=amrnb
+HELLO Anna\tproto=25 min=24 app=3.1.0 codec=amrnb
 ```
 
 | Field | Meaning |
@@ -241,7 +240,7 @@ and the card.
 
 - A side talks to a peer if the peer's `proto` is at least its own `min`,
   and its own `proto` at least the peer's `min`.
-- Now: protocol 24, oldest talked to 24 (the video formats of older peers
+- Now: protocol 25, oldest talked to 24 (the video formats of older peers
   are gone).
 - The history of every version is in `network/tcp/hello.go`.
 
@@ -249,7 +248,7 @@ and the card.
 
 | Part | Where |
 | --- | --- |
-| First line, handshake, answers | `network/tcp/hello.go`, `server.go`, `client.go`, `ring.go`, `presence.go`, `call_owner.go` |
+| First line, handshake, answers | `network/tcp/hello.go`, `server.go`, `client.go`, `ring.go`, `call_owner.go` |
 | Frames | `network/tcp/utils.go` (types, reading, bye), `keepAlive.go`, `termSize.go`, `hear.go`, `card.go`, `chat_file.go`, `service.go` |
 | Datagrams | `network/datagram` (header, voice bundle), `network/udp` (voice, video bands, video control) |
 | Direct links | `core/links.go`, `network` |
