@@ -14,6 +14,9 @@ go get github.com/svanichkin/sayproto
 | `card` | a node's card: JSON (kind, name in one language or several, picture, note, devices, a service's API), its hash as `IAM` gives it, its limits |
 | `work` | proof of work, Hashcash's stamp: `SHA-256(asker "|" subject "|" minute "|" nonce)` with enough zero bits; finding, checking, and remembering works spent. The relay's `wake` uses it too |
 
+Every node, a person's Say or a service, listens on one port: **7777**. The
+one exception is in [docs/protocol.md](docs/protocol.md), «The port».
+
 | Document | What it is |
 | --- | --- |
 | [docs/asking.md](docs/asking.md) | `WHO` (protocol 25): the exchange, request, answer, APIs and their states, the card, who gets what, older nodes, the relay as a node |

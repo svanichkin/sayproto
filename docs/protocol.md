@@ -23,9 +23,25 @@ previous version cannot handle is a new protocol version
   its key, and Yggdrasil encrypts every connection end to end: a connection
   from an address is that node. The protocol carries no passwords, tokens
   or signatures.
-- **Port 7777**, TCP and UDP, unless a contact's card gives another
-  (`say://[address]:port`).
+- **One port, 7777**, for every node (below).
 - **One call at a time.** A node in a call answers another caller `BUSY`.
+
+## The port
+
+**Every node listens on port 7777 of its Yggdrasil address: a person's Say,
+a service, the relay.** TCP for calls and requests, UDP for a call's voice
+and video. What a connection is for is told by its first bytes, never by the
+port. A new kind of Say's talk gets no port of its own.
+
+The one exception:
+
+| Who | Port | Why |
+| --- | --- | --- |
+| A Say started with `-port N` | N | the user's choice: a second Say on one node. Its address carries the port, `say://[address]:N`; an address without one means 7777 |
+
+This is about Yggdrasil addresses. What a node talks to outside Say has the
+ports of its own protocols: the relay's status page (HTTP, 8080), a phone
+gateway's SIP, Apple's and Google's push, Yggdrasil's own peers.
 
 ## Conventions
 
